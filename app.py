@@ -200,7 +200,7 @@ st.markdown("---")
 # --- Experiment 3 --------------------------------------------------------------------------------------------------------------------------------
 st.subheader("🔬 Experiment 3: Wie wählt man C, ohne sich zu täuschen?")
 st.caption("Ringe mit Streuung (Radiusstreuung 0,35), Gauß-Kern, Raster 6 C × 6 σ; eingefroren, Zähleinheit Zufalls-Seeds (30 je Gruppe). „Optimistisch“ ist der kleinste Fehler auf einer kleinen, frisch gezogenen "
-           "Validierungsmenge, „ehrlich“ der Fehler derselben Zelle auf 2 000 frischen Punkten. Gemessen ist die Gewinnerauswahl auf einer Validierungsmenge, nicht die Wahl auf einer Testmenge.")
+           "Validierungsmenge, „ehrlich“ der Fehler derselben Zelle auf 2 000 frischen Punkten. Gemessen ist die Gewinnerauswahl auf einer Validierungsmenge, nicht die Wahl auf einer Testmenge. Gewählt werden dabei C und σ gemeinsam (36 Zellen).")
 if D:
     vals = [St.validierung(D, group, m) for m in C.VAL_M_OPTIONS]
     w60 = St.wahl(D, "wahl60", group, "flip0")

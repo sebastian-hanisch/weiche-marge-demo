@@ -46,7 +46,7 @@ def loeser_studie_md() -> str:
     return (
         f"**Studie (eingefroren, libsvm `SVC`, tol = 1e-3):** je Zufalls-Seed-Gruppe {t[0]['cells']} Zellen (6 Fälle × 30 Zufalls-Seeds × 7 C, n = 60). Ohne Iterationsgrenze (`max_iter` = −1) "
         f"gibt es {t[0]['warn_unbegrenzt']} und {t[1]['warn_unbegrenzt']} Warnungen; das ist **strukturell** (scikit-learn warnt bei `SVC` nur beim Erreichen einer endlichen Iterationsgrenze) und keine Messung. "
-        f"Die größte KKT-Lücke ist {fmt_g(t[0]['gap_max'], 3)} und {fmt_g(t[1]['gap_max'], 3)} (Toleranz 1e-3; über der Toleranz in {t[0]['gap_over_tol']} und {t[1]['gap_over_tol']} Zellen, libsvm schrumpft). "
+        f"Die größte KKT-Lücke ist {fmt_g(t[0]['gap_max'], 3)} und {fmt_g(t[1]['gap_max'], 3)} (Toleranz 1e-3; über der Toleranz in {t[0]['gap_over_tol']} und {t[1]['gap_over_tol']} Zellen; Ursache nicht untersucht). "
         f"In {t[0]['bad']} und {t[1]['bad']} Zellen liegt der Testfehler mehr als 0,05 über dem des besten C desselben Zufalls-Seeds. "
         f"Mit der Grenze 100 000 Schritte warnt der Löser in {t[0]['warn_cap']} und {t[1]['warn_cap']} Zellen ({wc[0]}; Gruppe 2: {wc[1]}). "
         f"Gegenprobe mit „harter Marge“ per riesigem C (Gauß-Klassen mit 10 % vertauschten Labels, n = 60, Gauß-Kern σ = 1, Grenze 100 000, sechs Sätze zu 30 Zufalls-Seeds): "
@@ -75,7 +75,7 @@ def assumptions_md() -> str:
 | Annahme | Was passiert, wenn sie verletzt ist | Gemessen |
 |---|---|---|
 | **Ausgedachte Erzeuger** (Gauß-Klassen, Ringe mit Streuung, fünf Punkte) | Alle Zahlen gelten für diese Erzeuger; es gibt keine reale Datenquelle, und ein Nutzen in Logistik, Lager oder Fertigung ist in den gelesenen Quellen nicht gemessen. | nicht Gegenstand |
-| **n = 60 Trainingspunkte** in den C-Messungen (live bis 200) | „Große C schaden beim Gauß-Kern“ gilt für n = 60 und σ = 1; bei Steinwart (2001) muss C mit n wachsen, damit das Verfahren konsistent bleibt. | C gegen n nicht gemessen |
+| **n = 60 Trainingspunkte** in den C-Messungen (live bis 200) | „Große C schaden beim Gauß-Kern“ gilt für n = 60 und σ = 1. Steinwart (2001, Korollar 23) beweist für den Gauß-Kern Konsistenz, wenn C mit wachsendem n höchstens wie n^(β−1) groß ist (0 < β < 1/d; das Gewicht je Punkt sinkt) und n·C gegen unendlich geht; vorausgesetzt sind Daten auf einer kompakten Menge im R^d und ein überall gleicher Rauschanteil unter 50 %. Die Bedingung ist hinreichend, nicht notwendig; die überlappenden Gauß-Klassen dieser Demo erfüllen die Voraussetzungen nicht. | C gegen n nicht gemessen |
 | **Ein Kern je Lauf** | Linear oder Gauß mit fester Bandbreite σ; ob eine Funktion ein Kern ist, wird hier nicht geprüft (das behandelt `kernwahl-demo`). | – |
 | **SMO dieser Demo** | Die Schrittzahlen gelten für dieses SMO (zweite Ordnung, ohne Schrumpfen); libsvm zählt eigene `n_iter_`, Schrittzahl gleich nur in {St.live_vs_studie(d)['gleich']} von {St.live_vs_studie(d)['instanzen']} Instanzen. | Windows, eine Python-Version |
 | **Wahl von C per 5-facher Kreuzvalidierung** | Gemessen ist diese Regel auf dem Raster 6 C × 6 σ und diesen Ringen (n = 60, ohne Rauschen: Differenz CV minus Voreinstellung {fmt(w60[0]['diff_mean'], 4)} und {fmt(w60[1]['diff_mean'], 4)}); nicht verschachtelt, nicht für andere Verfahren. | nur diese Regel |
@@ -104,7 +104,7 @@ Gesucht ist die Funktion $f$ mit kleinstem Preis aus Länge von $w$ und Schlupf.
 **Primal (weiche Marge):**
 $$\min_{w,\,b,\,\xi}\ \tfrac12 \lVert w\rVert^2 + C \sum_{i=1}^{n} \xi_i \qquad \text{unter} \qquad y_i\,(w\cdot\varphi(x_i) + b) \ge 1 - \xi_i,\quad \xi_i \ge 0 \quad (i = 1,\dots,n).$$
 
-**Dual** (Platt 1998, Cortes/Vapnik 1995; hier gilt die Schranke $\alpha_i \le C$):
+**Dual** (Platt 1998, Cortes/Vapnik 1995; hier gilt die Schranke $\alpha_i \le C$; die lineare Strafe ist bei Cortes/Vapnik der Fall $F(u) = u$ in Anhang A.2, ihr Haupttext rechnet mit $F(u) = u^2$):
 $$\max_{\alpha}\ \sum_{i=1}^{n} \alpha_i - \tfrac12 \sum_{i=1}^{n}\sum_{j=1}^{n} \alpha_i \alpha_j\, y_i y_j\, K(x_i, x_j) \qquad \text{unter} \qquad 0 \le \alpha_i \le C \quad (i = 1,\dots,n),\qquad \sum_{i=1}^{n} y_i \alpha_i = 0 .$$
 
 **Entscheidungsfunktion und Marge:**

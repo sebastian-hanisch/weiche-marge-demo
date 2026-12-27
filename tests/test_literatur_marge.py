@@ -2,7 +2,7 @@
 
 * Cortes/Vapnik 1995 [W, Zeichenverluste im Text]: Marge 2/‖w‖ als Abstand der Ebenen f = ±1 (Gl. 13) und weiche Marge mit Schlupf (Gl. 22 bis 29).
 * Platt 1998 [W]: KKT-Bedingungen (Gl. 12) als Definition am Ergebnis; Toleranz 1e-3 typisch; Vorzeichen von b dort verschieden (u = Σ y α K − b).
-* Nicht als Test: Cortes/Vapnik Tab. 2 (Zahlen der USPS-Ziffern, nicht reproduzierbar), Boser/Guyon/Vapnik 1992 (nur Abstract), Platt 1999, Steinwart-Sätze (Quelle nicht eingesehen).
+* Nicht als Test: Cortes/Vapnik Tab. 2 (Zahlen der USPS-Ziffern, nicht reproduzierbar), Boser/Guyon/Vapnik 1992 (nur Abstract), Platt 1999, Steinwart-Sätze (asymptotische Aussagen, mit endlich vielen Punkten nicht prüfbar).
 * Die Zählung LOO-Fehler ≤ Zahl der Stützvektoren ist **eigene Herleitung** (bei Cortes/Vapnik Gl. 5 steht eine Erwartungswert-Aussage für trennbare Daten) und hat darum hier keinen Test."""
 
 import numpy as np
